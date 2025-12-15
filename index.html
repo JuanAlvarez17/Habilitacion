@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aplicación web con login y gestión de opciones">
+    <meta name="author" content="Tu Nombre">
+    <title>TaskFlow - Sistema de Gestión</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="loginPage" class="login-container">
+        <div class="login-card">
+            <div class="logo-container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>TaskFlow</h1>
+                        <p class="logo-tagline">Gestión Inteligente</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h2>Iniciar Sesión</h2>
+            <p class="subtitle">Ingresa tus credenciales para continuar</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-user"></i> Usuario
+                    </label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        placeholder="Ingrese su usuario" 
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Contraseña
+                    </label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        placeholder="Ingrese su contraseña" 
+                        required
+                        autocomplete="current-password"
+                    >
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Ingresar
+                </button>
+            </form>
+            
+            <div class="login-footer">
+                <p><i class="fas fa-info-circle"></i> Usa cualquier usuario y contraseña para acceder</p>
+            </div>
+        </div>
+    </div>
+    <div id="dashboardPage" class="dashboard container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>TaskFlow</h1>
+                </div>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <div class="user-details">
+                    <h3 id="userName">Usuario</h3>
+                    <p><i class="fas fa-circle status-online"></i> En línea</p>
+                </div>
+            </div>
+            
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> 
+                <span>Cerrar Sesión</span>
+            </button>
+        </header>
+
+        <div id="mainMenu" class="main-content">
+            <div class="welcome-section">
+                <h2>Bienvenido a tu Dashboard</h2>
+                <p>Selecciona una opción para comenzar a trabajar</p>
+            </div>
+            
+            <nav class="nav-menu">
+                <div class="menu-card" onclick="showPage('option1')">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Proyectos</h3>
+                        <p>Gestiona tus proyectos, visualiza estadísticas y genera reportes detallados</p>
+                        <div class="card-features">
+                            <span><i class="fas fa-check"></i> Estadísticas</span>
+                            <span><i class="fas fa-check"></i> Reportes</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                
+                <div class="menu-card" onclick="showPage('option2')">
+                    <div class="card-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Tareas</h3>
+                        <p>Organiza tus tareas, establece prioridades y realiza seguimiento del progreso</p>
+                        <div class="card-features">
+                            <span><i class="fas fa-check"></i> Organización</span>
+                            <span><i class="fas fa-check"></i> Seguimiento</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div id="option1" class="content-page">
+            <div class="page-header">
+                <div class="page-title">
+                    <i class="fas fa-chart-line"></i>
+                    <h2>Gestión de Proyectos</h2>
+                </div>
+                <button class="back-btn" onclick="showMainMenu()">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </button>
+            </div>
+            
+            <div class="page-content">
+                <div class="content-section">
+                    <h3><i class="fas fa-info-circle"></i> Descripción</h3>
+                    <p>Administra todos tus proyectos desde un solo lugar. Visualiza el progreso, genera reportes y toma decisiones basadas en datos en tiempo real.</p>
+                </div>
+                
+                <div class="content-section">
+                    <h3><i class="fas fa-star"></i> Funcionalidades Principales</h3>
+                    <ul class="feature-list">
+                        <li>
+                            <div class="feature-icon"><i class="fas fa-plus-circle"></i></div>
+                            <div class="feature-text">
+                                <strong>Crear Proyectos</strong>
+                                <p>Inicia nuevos proyectos utilizando plantillas predefinidas y personalízalos según tus necesidades</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="feature-icon"><i class="fas fa-chart-bar"></i></div>
+                            <div class="feature-text">
+                                <strong>Estadísticas Avanzadas</strong>
+                                <p>Visualiza métricas de rendimiento con gráficos interactivos y paneles personalizables</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="feature-icon"><i class="fas fa-users"></i></div>
+                            <div class="feature-text">
+                                <strong>Gestión de Equipos</strong>
+                                <p>Asigna miembros del equipo, define roles y responsabilidades para cada proyecto</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="feature-icon"><i class="fas fa-file-alt"></i></div>
+                            <div class="feature-text">
+                                <strong>Reportes Automáticos</strong>
+                                <p>Genera informes detallados del avance y exporta datos en múltiples formatos</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <i class="fas fa-folder-open"></i>
+                        <h4>12</h4>
+                        <p>Proyectos Activos</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <h4>85%</h4>
+                        <p>Tasa de Éxito</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <h4>24</h4>
+                        <p>Horas Trabajadas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="option2" class="content-page">
+            <div class="page-header">
+                <div class="page-title">
+                    <i class="fas fa-tasks"></i>
+                    <h2>Administración de Tareas</h2>
+                </div>
+                <button class="back-btn" onclick="showMainMenu()">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </button>
+            </div>
+            
+            <div class="page-content">
+                <div class="content-section">
+                    <h3><i class="fas fa-info-circle"></i> Descripción</h3>
+                    <p>Organiza y prioriza todas tus tareas de manera eficiente. Mantén el control de tus responsabilidades y cumple con tus objetivos.</p>
+                </div>
+                
+                <div class="content-section">
+                    <h3><i class="fas fa-star"></i> Funcionalidades Principales</h3>
+                    <ul class="feature-list">
+                        <li>
+                            <div class="feature-icon"><i class="fas fa-list-ul"></i></div>
+                            <div class="feature-text">
+                                <strong>Lista de Tareas</strong>
+                                <p>Crea y organiza tareas con diferentes niveles de prioridad: alta, media y baja</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="feature-icon"><i class="fas fa-user-plus"></i></div>
+                            <div class="feature-text">
+                                <strong>Asignación Inteligente</strong>
+                                <p>Delega tareas a miembros específicos del equipo y establece responsables</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="feature-icon"><i class="fas fa-eye"></i></div>
+                            <div class="feature-text">
+                                <strong>Seguimiento en Tiempo Real</strong>
+                                <p>Monitorea el estado de cada tarea: pendiente, en progreso, completada o bloqueada</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="feature-icon"><i class="fas fa-bell"></i></div>
+                            <div class="feature-text">
+                                <strong>Notificaciones Automáticas</strong>
+                                <p>Recibe alertas sobre fechas límite, cambios de estado y actualizaciones importantes</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h4>28</h4>
+                        <p>Tareas Totales</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-hourglass-half"></i>
+                        <h4>8</h4>
+                        <p>En Progreso</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-double"></i>
+                        <h4>20</h4>
+                        <p>Completadas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>
